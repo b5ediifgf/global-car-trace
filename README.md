@@ -18,7 +18,7 @@
 ```bash
 # Клонируем репозиторий
 git clone https://github.com/b5ediifgf/global-car-trace.git
-cd название_репозитория
+cd global-car-trace
 
 # Устанавливаем необходимые зависимости
 pip3 install -r requirements.txt
