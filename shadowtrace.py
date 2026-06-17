@@ -58,16 +58,19 @@ def global_car_trace(plate):
             
             if results:
                 print(f"    └── [{GREEN}ГЛОБАЛЬНЫЕ СЛЕДЫ НАЙДЕНЫ{RESET}] Найдено совпадений в сети: {len(results)}")
+                print(f"\n[+] {CYAN}Прямые ссылки на источники для анализа:{RESET}")
+                
                 counter = 0
                 for res in results:
-                    title = res.find('a', class_='result__title')
-                    snippet = res.find('a', class_='result__snippet')
-                    if title and snippet:
+                    link_tag = res.find('a', class_='result__url') or res.find('a')
+                    if link_tag and link_tag.get('href'):
+                        href = link_tag['href']
+                        if "uddg=" in href:
+                            href = urllib.parse.unquote(href.split('uddg=')[1].split('&')[0])
+                        
                         counter += 1
-                        print(f"\n  {CYAN}Источник [{counter}]:{RESET}")
-                        print(f"  ├── Заголовок: {title.text.strip()}")
-                        print(f"  └── Сниппет: {snippet.text.strip()[:150]}...")
-                        if counter >= 3:
+                        print(f"    ├── [{counter}] {GREEN}{href}{RESET}")
+                        if counter >= 5:
                             break
             else:
                 print(f"    └── [{YELLOW}ИНФОРМАЦИЯ{RESET}] Прямых текстовых совпадений через основной шлюз не найдено.")
